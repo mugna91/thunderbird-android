@@ -58,3 +58,6 @@ jobs:
           name: thunderbird-m3-expressive-debug
           path: app-thunderbird/build/outputs/apk/foss/debug/*.apk
           if-no-files-found: error
+
+      - name: Test message list
+        run: ./gradlew :legacy:ui:legacy:testDebugUnitTest --tests '*MessageListAdapterTest*'
