@@ -21,6 +21,7 @@ import androidx.core.view.children
 import androidx.core.view.updatePadding
 import androidx.lifecycle.asLiveData
 import com.fsck.k9.controller.push.PushController
+import com.google.android.material.color.DynamicColors
 import java.util.Locale
 import kotlin.math.max
 import net.thunderbird.core.ui.theme.api.Theme
@@ -86,6 +87,7 @@ abstract class BaseActivity(
             ThemeType.DIALOG -> themeManager.translucentDialogThemeResourceId
         }
         setTheme(theme)
+        DynamicColors.applyToActivityIfAvailable(this)
     }
 
     private fun initializePushController() {

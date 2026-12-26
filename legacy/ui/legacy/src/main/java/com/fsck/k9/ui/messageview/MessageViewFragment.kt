@@ -68,6 +68,7 @@ import com.fsck.k9.ui.messagesource.MessageSourceActivity
 import com.fsck.k9.ui.messageview.MessageCryptoPresenter.MessageCryptoMvpView
 import com.fsck.k9.ui.settings.account.AccountSettingsActivity
 import com.fsck.k9.ui.share.ShareIntentBuilder
+import com.google.android.material.color.DynamicColors
 import java.util.Locale
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
@@ -230,7 +231,9 @@ class MessageViewFragment :
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val messageViewThemeResourceId = themeManager.messageViewThemeResourceId
-        val themedContext = ContextThemeWrapper(inflater.context, messageViewThemeResourceId)
+        val themedContext = DynamicColors.wrapContextIfAvailable(
+            ContextThemeWrapper(inflater.context, messageViewThemeResourceId),
+        )
         val layoutInflater = LayoutInflater.from(themedContext)
 
         val view = layoutInflater.inflate(R.layout.message, container, false)

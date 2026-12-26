@@ -138,6 +138,7 @@ import com.fsck.k9.ui.compose.QuotedMessagePresenter;
 import com.fsck.k9.ui.compose.WrapUriTextWatcher;
 import com.fsck.k9.ui.helper.SizeFormatter;
 import com.fsck.k9.ui.messagelist.DefaultFolderProvider;
+import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textview.MaterialTextView;
 import net.thunderbird.core.android.account.MessageFormat;
@@ -338,7 +339,8 @@ public class MessageCompose extends BaseActivity implements OnClickListener,
 
         ThemeManager themeManager = getThemeManager();
         int messageComposeThemeResourceId = themeManager.getMessageComposeThemeResourceId();
-        ContextThemeWrapper themeContext = new ContextThemeWrapper(this, messageComposeThemeResourceId);
+        Context themeContext = DynamicColors.wrapContextIfAvailable(
+            new ContextThemeWrapper(this, messageComposeThemeResourceId));
 
         LayoutInflater themedLayoutInflater = LayoutInflater.from(themeContext);
         contentContainer.setLayoutInflater(themedLayoutInflater);
@@ -1456,7 +1458,8 @@ public class MessageCompose extends BaseActivity implements OnClickListener,
                         .create();
             case DIALOG_CHOOSE_IDENTITY:
                 int dialogThemeResourceId = getThemeManager().getDialogThemeResourceId();
-                Context context = new ContextThemeWrapper(this, dialogThemeResourceId);
+                Context context = DynamicColors.wrapContextIfAvailable(
+                    new ContextThemeWrapper(this, dialogThemeResourceId));
                 builder = new MaterialAlertDialogBuilder(context);
                 builder.setTitle(R.string.send_as);
                 final IdentityAdapter adapter = new IdentityAdapter(context);
