@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -73,7 +74,7 @@ import com.fsck.k9.ui.messagelist.MessageListFragmentBridgeContract.MessageListF
 import com.fsck.k9.ui.messagelist.debug.AuthDebugActions
 import com.fsck.k9.ui.messagelist.item.MessageViewHolder
 import com.fsck.k9.ui.messageview.LastSelectedFolderStore
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.snackbar.BaseTransientBottomBar.BaseCallback
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textview.MaterialTextView
@@ -207,7 +208,7 @@ class LegacyMessageListFragment :
     private var recyclerView: RecyclerView? = null
     private var itemTouchHelper: ItemTouchHelper? = null
     private var swipeRefreshLayout: SwipeRefreshLayout? = null
-    private var floatingActionButton: FloatingActionButton? = null
+    private var floatingActionButton: ExtendedFloatingActionButton? = null
 
     private lateinit var adapter: MessageListAdapter
 
@@ -521,7 +522,7 @@ class LegacyMessageListFragment :
     }
 
     private fun initializeFloatingActionButtonInsets(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
 
         ViewCompat.setOnApplyWindowInsetsListener(floatingActionButton) { v, windowInsets ->
             val insets = windowInsets.getInsets(systemBars())
@@ -539,7 +540,7 @@ class LegacyMessageListFragment :
     }
 
     private fun enableFloatingActionButton(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
 
         ViewCompat.setOnApplyWindowInsetsListener(floatingActionButton) { view, windowInsets ->
             val insets = windowInsets.getInsets(systemBars())
@@ -562,7 +563,7 @@ class LegacyMessageListFragment :
     }
 
     private fun disableFloatingActionButton(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
         floatingActionButton.isGone = true
     }
 
@@ -2041,7 +2042,7 @@ class LegacyMessageListFragment :
             if (featureFlagProvider.provide(GeneratedFeatureFlagKey.DISPLAY_IN_APP_NOTIFICATIONS).isEnabled()) {
                 add(MessageListViewItem.InAppNotificationBannerList)
             }
-            addAll(messageListItems.map { MessageListViewItem.Message(it) })
+            addAll(groupMessages(messageListItems))
         }
 
         rememberedSelected?.let {
@@ -2069,6 +2070,27 @@ class LegacyMessageListFragment :
             currentFolder.moreMessages = messageListInfo.hasMoreMessages
             updateFooterText()
         }
+    }
+
+    private fun groupMessages(messageListItems: List<MessageListItem>): List<MessageListViewItem> {
+        val timestamp: ((MessageListItem) -> Long)? = when {
+            isThreadDisplay -> null
+            sortType == SortType.SORT_DATE -> MessageListItem::messageDate
+            sortType == SortType.SORT_ARRIVAL -> MessageListItem::internalDate
+            else -> null
+        }
+
+        return messageListItems.toGroupedViewItems(
+            now = System.currentTimeMillis(),
+            formatMonth = { time ->
+                DateUtils.formatDateTime(
+                    requireContext(),
+                    time,
+                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NO_MONTH_DAY or DateUtils.FORMAT_SHOW_YEAR,
+                )
+            },
+            timestamp = timestamp,
+        )
     }
 
     private fun resetActionMode() {

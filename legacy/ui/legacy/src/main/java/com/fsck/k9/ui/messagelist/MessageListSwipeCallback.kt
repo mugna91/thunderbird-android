@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
@@ -44,6 +45,7 @@ class MessageListSwipeCallback(
     private val swipePadding = context.resources.getDimension(R.dimen.messageListSwipeIconPadding).toInt()
     private val swipeThreshold = context.resources.getDimension(R.dimen.messageListSwipeThreshold)
     private val backgroundColorPaint = Paint()
+    private val clipPath = Path()
 
     private val swipeRightLayout: View
     private val swipeRightIcon: ImageView
@@ -205,6 +207,18 @@ class MessageListSwipeCallback(
         if (dX != 0F) {
             canvas.withTranslation(x = view.left.toFloat(), y = view.top.toFloat()) {
                 val item = viewHolder.messageListItem ?: return@withTranslation
+                if (viewHolder is MessageViewHolder) {
+                    clipPath.rewind()
+                    clipPath.addRoundRect(
+                        0F,
+                        0F,
+                        viewWidth.toFloat(),
+                        viewHeight.toFloat(),
+                        viewHolder.cornerRadii,
+                        Path.Direction.CW,
+                    )
+                    clipPath(clipPath)
+                }
                 if (isCurrentlyActive || !success) {
                     drawLayout(dX, viewWidth, viewHeight, item)
                 } else {

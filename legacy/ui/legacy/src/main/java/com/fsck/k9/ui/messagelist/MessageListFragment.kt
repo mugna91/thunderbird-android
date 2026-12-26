@@ -112,7 +112,7 @@ import com.fsck.k9.ui.messagelist.item.toMessageItemUi
 import com.fsck.k9.ui.messageview.LastSelectedFolderStore
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.snackbar.BaseTransientBottomBar.BaseCallback
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textview.MaterialTextView
@@ -248,7 +248,7 @@ class MessageListFragment :
 
     private lateinit var recentChangesSnackbar: Snackbar
     private var coordinatorLayout: CoordinatorLayout? = null
-    private var floatingActionButton: FloatingActionButton? = null
+    private var floatingActionButton: ExtendedFloatingActionButton? = null
 
     private var searchView: SearchView? = null
     private var initialSearchViewQuery: String? = null
@@ -498,7 +498,7 @@ class MessageListFragment :
     }
 
     private fun initializeFloatingActionButtonInsets(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
 
         ViewCompat.setOnApplyWindowInsetsListener(floatingActionButton) { v, windowInsets ->
             val insets = windowInsets.getInsets(systemBars())
@@ -516,7 +516,7 @@ class MessageListFragment :
     }
 
     private fun enableFloatingActionButton(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
 
         ViewCompat.setOnApplyWindowInsetsListener(floatingActionButton) { view, windowInsets ->
             val insets = windowInsets.getInsets(systemBars())
@@ -539,7 +539,7 @@ class MessageListFragment :
     }
 
     private fun disableFloatingActionButton(view: View) {
-        val floatingActionButton = view.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        val floatingActionButton = view.findViewById<ExtendedFloatingActionButton>(R.id.floating_action_button)
         floatingActionButton.isGone = true
     }
 

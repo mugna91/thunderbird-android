@@ -36,19 +36,19 @@ data class MessageViewHolderColors(
     companion object Companion {
         fun resolveColors(theme: Theme): MessageViewHolderColors {
             return MessageViewHolderColors(
-                active = theme.resolveColorAttribute(MaterialR.attr.colorOnSecondaryContainer),
-                activeBackground = theme.resolveColorAttribute(MaterialR.attr.colorSecondaryContainer),
-                selected = theme.resolveColorAttribute(MaterialR.attr.colorOnSurfaceVariant),
-                selectedBackground = theme.resolveColorAttribute(MaterialR.attr.colorSurfaceVariant),
+                active = theme.resolveColorAttribute(MaterialR.attr.colorOnTertiaryContainer),
+                activeBackground = theme.resolveColorAttribute(MaterialR.attr.colorTertiaryContainer),
+                selected = theme.resolveColorAttribute(MaterialR.attr.colorOnPrimaryContainer),
+                selectedBackground = theme.resolveColorAttribute(MaterialR.attr.colorPrimaryContainer),
                 regular = theme.resolveColorAttribute(MaterialR.attr.colorOnSurface),
-                regularBackground = theme.resolveColorAttribute(MaterialR.attr.colorSurface),
-                read = theme.resolveColorAttribute(MaterialR.attr.colorOutline),
+                regularBackground = theme.resolveColorAttribute(MaterialR.attr.colorSurfaceBright),
+                read = theme.resolveColorAttribute(MaterialR.attr.colorOnSurfaceVariant),
                 readBackground = theme.resolveColorAttribute(MaterialR.attr.colorSurfaceContainerHigh),
-                unread = theme.resolveColorAttribute(MaterialR.attr.colorOnSurface),
-                unreadBackground = theme.resolveColorAttribute(MaterialR.attr.colorSurface),
-                previewText = theme.resolveColorAttribute(MaterialR.attr.colorOutline),
-                previewActiveText = theme.resolveColorAttribute(MaterialR.attr.colorOnSecondary),
-                previewSelectedText = theme.resolveColorAttribute(MaterialR.attr.colorOnSurfaceVariant),
+                unread = theme.resolveColorAttribute(MaterialR.attr.colorOnSecondaryContainer),
+                unreadBackground = theme.resolveColorAttribute(MaterialR.attr.colorSecondaryContainer),
+                previewText = theme.resolveColorAttribute(MaterialR.attr.colorOnSurfaceVariant),
+                previewActiveText = theme.resolveColorAttribute(MaterialR.attr.colorOnTertiaryContainer),
+                previewSelectedText = theme.resolveColorAttribute(MaterialR.attr.colorOnPrimaryContainer),
             )
         }
     }

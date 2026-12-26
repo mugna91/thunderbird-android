@@ -9,8 +9,10 @@
     tools:context=".messagelist.MessageListFragment"
     >
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/floating_action_button"
+        style="@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Small"
+        android:text="@string/compose_action"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
@@ -18,7 +20,7 @@
         android:contentDescription="@string/compose_action"
         android:focusable="true"
         app:layout_behavior="com.fsck.k9.ui.fab.HideFabOnScrollBehavior"
-        app:srcCompat="@drawable/ic_edit"
+        app:icon="@drawable/ic_edit"
         />
 
     <androidx.compose.ui.platform.ComposeView

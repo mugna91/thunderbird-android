@@ -12,6 +12,11 @@
     <dimen name="messageListContactPictureSize">40dp</dimen>
     <dimen name="messageListHorizontalPadding">16dp</dimen>
 
+    <dimen name="messageListItemMarginHorizontal">12dp</dimen>
+    <dimen name="messageListItemGap">2dp</dimen>
+    <dimen name="messageListItemCornerRadius">6dp</dimen>
+    <dimen name="messageListGroupCornerRadius">24dp</dimen>
+
     <!-- Message list density: compact -->
     <dimen name="messageListCompactVerticalPadding">4dp</dimen>
     <dimen name="messageListCompactTextViewMargin">0dp</dimen>

@@ -1,8 +1,11 @@
 package com.fsck.k9.ui.messagelist.item
 
+import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.AbsoluteSizeSpan
@@ -13,9 +16,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.ColorInt
 import androidx.annotation.DimenRes
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.isVisible
 import app.k9mail.core.ui.legacy.designsystem.atom.icon.Icons
@@ -24,13 +29,16 @@ import com.fsck.k9.contacts.ContactPictureLoader
 import com.fsck.k9.helper.Utility
 import com.fsck.k9.mail.Address
 import com.fsck.k9.ui.R
+import com.fsck.k9.ui.messagelist.MessageGroupPosition
 import com.fsck.k9.ui.messagelist.MessageListAppearance
 import com.fsck.k9.ui.messagelist.MessageListItem
 import com.google.android.material.textview.MaterialTextView
+import net.thunderbird.core.preference.display.visualSettings.message.list.UiDensity
 import java.util.Locale
 import kotlin.math.max
-import net.thunderbird.core.preference.display.visualSettings.message.list.UiDensity
 import net.thunderbird.feature.mail.message.list.R as MessageListR
+
+private const val RIPPLE_ALPHA = 26
 
 @Suppress("TooManyFunctions")
 class MessageViewHolder(
@@ -43,6 +51,19 @@ class MessageViewHolder(
 ) : MessageListViewHolder(view) {
 
     var uniqueId: Long = -1L
+
+    /**
+     * Corner radii of the item's background, in the format used by [GradientDrawable.setCornerRadii].
+     */
+    var cornerRadii: FloatArray = FloatArray(size = 8)
+        private set
+
+    private val backgroundShape = GradientDrawable()
+
+    init {
+        val rippleColor = ColorUtils.setAlphaComponent(colors.regular, RIPPLE_ALPHA)
+        view.background = RippleDrawable(ColorStateList.valueOf(rippleColor), backgroundShape, null)
+    }
 
     val selectedView: View = view.findViewById(R.id.selected)
     val contactPictureView: ImageView = view.findViewById(R.id.contact_picture)
@@ -58,7 +79,12 @@ class MessageViewHolder(
     val statusView: ImageView = view.findViewById(R.id.status)
 
     @Suppress("LongMethod", "CyclomaticComplexMethod")
-    fun bind(messageListItem: MessageListItem, isActive: Boolean, isSelected: Boolean) {
+    fun bind(
+        messageListItem: MessageListItem,
+        isActive: Boolean,
+        isSelected: Boolean,
+        groupPosition: MessageGroupPosition = MessageGroupPosition.Single,
+    ) {
         val appearance = appearance()
         if (appearance.showContactPicture) {
             contactPictureClickArea.isSelected = isSelected
@@ -111,7 +137,7 @@ class MessageViewHolder(
             if (appearance.showContactPicture && contactPictureView.isVisible) {
                 setContactPicture(contactPictureView, displayAddress)
             }
-            itemView.setBackgroundColor(selectBackgroundColor(isSelected, isRead, isActive))
+            updateBackground(selectBackgroundColor(isSelected, isRead, isActive), groupPosition)
             updateWithThreadCount(displayThreadCount)
             val beforePreviewText = if (appearance.senderAboveSubject) subject else displayName
             val messageStringBuilder = SpannableStringBuilder(beforePreviewText)
@@ -152,6 +178,17 @@ class MessageViewHolder(
                 statusView.isVisible = false
             }
         }
+    }
+
+    private fun updateBackground(@ColorInt color: Int, groupPosition: MessageGroupPosition) {
+        val outer = res.getDimension(R.dimen.messageListGroupCornerRadius)
+        val inner = res.getDimension(R.dimen.messageListItemCornerRadius)
+        val top = if (groupPosition.isFirst) outer else inner
+        val bottom = if (groupPosition.isLast) outer else inner
+
+        cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
+        backgroundShape.cornerRadii = cornerRadii
+        backgroundShape.setColor(color)
     }
 
     private fun buildSubject(
@@ -247,8 +284,8 @@ class MessageViewHolder(
         return when {
             selected -> colors.selectedBackground
             active -> colors.activeBackground
-            backGroundAsReadIndicator && read -> colors.readBackground
-            backGroundAsReadIndicator && !read -> colors.unreadBackground
+            !read -> colors.unreadBackground
+            backGroundAsReadIndicator -> colors.readBackground
             else -> colors.regularBackground
         }
     }

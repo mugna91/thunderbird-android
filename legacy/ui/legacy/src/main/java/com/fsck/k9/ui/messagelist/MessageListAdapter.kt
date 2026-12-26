@@ -17,6 +17,7 @@ import com.fsck.k9.contacts.ContactPictureLoader
 import com.fsck.k9.ui.messagelist.item.BannerInlineListInAppNotificationViewHolder
 import com.fsck.k9.ui.messagelist.item.ComposableMessageViewHolder
 import com.fsck.k9.ui.messagelist.item.FooterViewHolder
+import com.fsck.k9.ui.messagelist.item.HeaderViewHolder
 import com.fsck.k9.ui.messagelist.item.MessageListViewHolder
 import com.fsck.k9.ui.messagelist.item.MessageViewHolder
 import com.fsck.k9.ui.messagelist.item.MessageViewHolderColors
@@ -34,6 +35,7 @@ private const val IN_APP_NOTIFICATION_BANNER_INLINE_LIST_ID = -1L
 private const val TYPE_MESSAGE = 0
 private const val TYPE_FOOTER = 1
 private const val TYPE_IN_APP_NOTIFICATION_BANNER_INLINE_LIST = 2
+private const val TYPE_HEADER = 3
 
 @Suppress("LongParameterList")
 class MessageListAdapter internal constructor(
@@ -220,6 +222,8 @@ class MessageListAdapter internal constructor(
                 }
             }
 
+            TYPE_HEADER -> HeaderViewHolder.create(layoutInflater, parent)
+
             TYPE_FOOTER -> FooterViewHolder.create(layoutInflater, parent, footerClickListener)
 
             TYPE_IN_APP_NOTIFICATION_BANNER_INLINE_LIST if isInAppNotificationEnabled ->
@@ -283,8 +287,14 @@ class MessageListAdapter internal constructor(
                         messageListItem = formattedMessageListItem,
                         isActive = isActiveMessage(messageListItem),
                         isSelected = isSelected(messageListItem),
+                        groupPosition = (viewItems[position] as MessageListViewItem.Message).groupPosition,
                     )
                 }
+            }
+
+            TYPE_HEADER -> {
+                val header = viewItems[position] as MessageListViewItem.Header
+                (holder as HeaderViewHolder).bind(header.text)
             }
 
             TYPE_FOOTER -> {
@@ -401,6 +411,9 @@ private class MessageListDiffCallback(
             is MessageListViewItem.Message
                 if newItem is MessageListViewItem.Message -> oldItem.item.uniqueId == newItem.item.uniqueId
 
+            is MessageListViewItem.Header
+                if newItem is MessageListViewItem.Header -> oldItem.key == newItem.key
+
             is MessageListViewItem.Footer if newItem is MessageListViewItem.Footer -> true
             else -> false
         }
@@ -429,7 +442,15 @@ sealed interface MessageListViewItem {
         override val viewType: Int = TYPE_IN_APP_NOTIFICATION_BANNER_INLINE_LIST
     }
 
-    data class Message(val item: MessageListItem) : MessageListViewItem {
+    data class Header(val key: Long, val text: String) : MessageListViewItem {
+        override val viewId: Long get() = Long.MIN_VALUE + key
+        override val viewType: Int = TYPE_HEADER
+    }
+
+    data class Message(
+        val item: MessageListItem,
+        val groupPosition: MessageGroupPosition = MessageGroupPosition.Single,
+    ) : MessageListViewItem {
         override val viewId: Long get() = item.uniqueId
         override val viewType: Int = TYPE_MESSAGE
     }
