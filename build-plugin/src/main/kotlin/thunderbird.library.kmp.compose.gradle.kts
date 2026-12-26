@@ -90,7 +90,6 @@ kotlin {
         }
 
         jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(libs.bundles.shared.kmp.jvm.test)
             implementation(libs.bundles.shared.kmp.compose.jvm.test)
         }
