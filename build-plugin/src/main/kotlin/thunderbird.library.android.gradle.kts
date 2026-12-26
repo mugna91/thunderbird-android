@@ -8,7 +8,11 @@ plugins {
 }
 
 android {
-    compileSdk = ProjectConfig.Android.sdkCompile
+    compileSdk {
+        version = release(ProjectConfig.Android.sdkCompile) {
+            minorApiLevel = ProjectConfig.Android.sdkCompileMinor
+        }
+    }
 
     defaultConfig {
         minSdk = ProjectConfig.Android.sdkMin

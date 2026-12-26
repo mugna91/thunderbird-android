@@ -34,7 +34,11 @@ abstract class BaselineProfileProducerAppPlugin : Plugin<Project> {
         }
 
         android {
-            compileSdk = ProjectConfig.Android.sdkCompile
+            compileSdk {
+                version = release(ProjectConfig.Android.sdkCompile) {
+                    minorApiLevel = ProjectConfig.Android.sdkCompileMinor
+                }
+            }
 
             defaultConfig {
                 // Baseline Profile collection requires API 28+ (rooted) or API 33+ (non-rooted).

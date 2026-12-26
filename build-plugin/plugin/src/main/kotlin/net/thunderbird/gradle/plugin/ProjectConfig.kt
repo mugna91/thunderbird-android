@@ -16,6 +16,9 @@ object ProjectConfig {
         // Only needed for application
         const val sdkTarget = 36
         const val sdkCompile = 37
+
+        // Compose 1.13 requires compileSdk 37.1
+        const val sdkCompileMinor = 1
     }
 
     object Testing {

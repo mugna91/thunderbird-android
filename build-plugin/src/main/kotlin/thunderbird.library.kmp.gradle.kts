@@ -15,7 +15,11 @@ kotlin {
     }
 
     android {
-        compileSdk = ProjectConfig.Android.sdkCompile
+        compileSdk {
+            version = release(ProjectConfig.Android.sdkCompile) {
+                minorApiLevel = ProjectConfig.Android.sdkCompileMinor
+            }
+        }
         minSdk = ProjectConfig.Android.sdkMin
 
         withHostTest {
