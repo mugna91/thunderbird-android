@@ -33,6 +33,9 @@ data class ThemeShapes(
     val medium: CornerBasedShape = RoundedCornerShape(12.dp),
     val large: CornerBasedShape = RoundedCornerShape(16.dp),
     val extraLarge: CornerBasedShape = RoundedCornerShape(28.dp),
+    val largeIncreased: CornerBasedShape = RoundedCornerShape(20.dp),
+    val extraLargeIncreased: CornerBasedShape = RoundedCornerShape(32.dp),
+    val extraExtraLarge: CornerBasedShape = RoundedCornerShape(48.dp),
 )
 
 /**
@@ -44,6 +47,9 @@ internal fun ThemeShapes.toMaterial3Shapes() = Shapes(
     medium = medium,
     large = large,
     extraLarge = extraLarge,
+    largeIncreased = largeIncreased,
+    extraLargeIncreased = extraLargeIncreased,
+    extraExtraLarge = extraExtraLarge,
 )
 
 internal val LocalThemeShapes = staticCompositionLocalOf<ThemeShapes> {

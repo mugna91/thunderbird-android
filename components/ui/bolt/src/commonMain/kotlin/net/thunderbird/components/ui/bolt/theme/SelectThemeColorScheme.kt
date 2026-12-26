@@ -8,11 +8,25 @@ internal fun selectThemeColorScheme(
     themeConfig: ThemeConfig,
     darkTheme: Boolean,
 ): ThemeColorScheme {
-    return when {
+    val baseColorScheme = when {
         darkTheme -> themeConfig.colors.dark
         else -> themeConfig.colors.light
     }
+
+    return if (themeConfig.dynamicColors) {
+        dynamicThemeColorScheme(baseColorScheme, darkTheme) ?: baseColorScheme
+    } else {
+        baseColorScheme
+    }
 }
+
+/**
+ * Returns [base] recolored with the system's dynamic colors, or `null` if the platform doesn't support them.
+ *
+ * Roles unknown to Material (info, success, warning) are kept from [base].
+ */
+@Composable
+internal expect fun dynamicThemeColorScheme(base: ThemeColorScheme, darkTheme: Boolean): ThemeColorScheme?
 
 /**
  * The color roles of a theme accent color. They are used to define the main accent color and its complementary colors

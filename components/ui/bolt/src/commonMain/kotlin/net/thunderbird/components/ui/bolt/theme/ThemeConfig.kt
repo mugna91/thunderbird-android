@@ -11,6 +11,7 @@ data class ThemeConfig(
     val sizes: ThemeSizes,
     val spacings: ThemeSpacings,
     val typography: ThemeTypography,
+    val dynamicColors: Boolean = true,
 )
 
 @Immutable
