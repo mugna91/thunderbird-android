@@ -1,7 +1,6 @@
 package net.thunderbird.core.ui.setting.dialog.ui.components.dialog.value
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
 import androidx.compose.foundation.layout.FlexBox
 import androidx.compose.foundation.layout.FlexDirection
 import androidx.compose.foundation.layout.FlexWrap
@@ -20,7 +19,6 @@ import net.thunderbird.core.ui.setting.SettingValue
 import net.thunderbird.core.ui.setting.dialog.ui.components.common.ColorView
 import net.thunderbird.core.ui.setting.dialog.ui.components.dialog.SettingDialogLayout
 
-@OptIn(ExperimentalFlexBoxApi::class)
 @Composable
 internal fun ColorDialogView(
     setting: SettingValue.Color,
